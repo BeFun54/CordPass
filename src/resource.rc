@@ -1,0 +1,32 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_APP_OFF ICON "icon_off.ico"
+IDI_APP_ON  ICON "icon_on.ico"
+
+1 24 "app.manifest"
+
+1 VERSIONINFO
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "CompanyName", "SadeceDiscord"
+      VALUE "FileDescription", "Discord-only DPI bypass tray app"
+      VALUE "FileVersion", "1.1.0.0"
+      VALUE "InternalName", "SadeceDiscord"
+      VALUE "OriginalFilename", "SadeceDiscord.exe"
+      VALUE "ProductName", "SadeceDiscord"
+      VALUE "ProductVersion", "1.1.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END
