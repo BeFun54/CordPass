@@ -36,7 +36,7 @@ try {
 }
 
 # 2) Uygulama (Windows alt sistemi, Unicode giris noktasi)
-$exe = Join-Path $dist 'SadeceDiscord.exe'
+$exe = Join-Path $dist 'CordPass.exe'
 & $gcc -std=gnu11 -O2 -Wall -Wextra -municode -mwindows -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 `
     -I $src -I $wdInc @sources $resObj -o $exe `
     -luser32 -lshell32 -lgdi32 -ladvapi32 -liphlpapi

@@ -1,7 +1,7 @@
 #ifndef SD_CONFIG_H
 #define SD_CONFIG_H
 
-#define SD_APP_NAME L"SadeceDiscord"
+#define SD_APP_NAME L"CordPass"
 #define SD_APP_VERSION L"1.1.0"
 
 /* Buyuk paketlerde SNI aranmaz; WinDivert filtresi de bunu uygular. */

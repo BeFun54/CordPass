@@ -16,12 +16,12 @@ BEGIN
   BEGIN
     BLOCK "040904b0"
     BEGIN
-      VALUE "CompanyName", "SadeceDiscord"
+      VALUE "CompanyName", "CordPass"
       VALUE "FileDescription", "Discord-only DPI bypass tray app"
       VALUE "FileVersion", "1.1.0.0"
-      VALUE "InternalName", "SadeceDiscord"
-      VALUE "OriginalFilename", "SadeceDiscord.exe"
-      VALUE "ProductName", "SadeceDiscord"
+      VALUE "InternalName", "CordPass"
+      VALUE "OriginalFilename", "CordPass.exe"
+      VALUE "ProductName", "CordPass"
       VALUE "ProductVersion", "1.1.0.0"
     END
   END

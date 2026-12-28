@@ -1,8 +1,8 @@
-# SadeceDiscord
+# CordPass
 
 Windows 10/11 x64 için, **yalnızca Discord trafiğine** DPI atlatma uygulayan sistem tepsisi uygulaması. GoodbyeDPI'nin WinDivert tabanlı paket müdahalesini Discord'a özel bir kapsamla, tek tıkla kullanılan bir arayüzle sunar.
 
-- SadeceDiscord sistem DNS, hosts, proxy, güvenlik duvarı, hizmet veya başlangıç ayarı yazmaz/değiştirmez; kalıcı yapılandırma bırakmaz (WinDivert sürücüsünün talep üzerine yüklenmesiyle ilgili ayrıntılar aşağıdadır).
+- CordPass sistem DNS, hosts, proxy, güvenlik duvarı, hizmet veya başlangıç ayarı yazmaz/değiştirmez; kalıcı yapılandırma bırakmaz (WinDivert sürücüsünün talep üzerine yüklenmesiyle ilgili ayrıntılar aşağıdadır).
 - **Sürüm 1.1.0'dan itibaren:** Uygulama açıkken, sistem DNS ayarına dokunmadan yalnızca **Discord alan adlarına ait DNS sorgularını** WinDivert ile geçici olarak 1.1.1.1'e yönlendirir. Ayrıntı için [DNS yönlendirme](#dns-yönlendirme-neden-gerekli).
 - Yalnızca uygulama açıkken WinDivert filtresi çalışır; "Kapat" veya "Çıkış" ile filtre kalkar.
 - Yönetici izni ister (UAC `requireAdministrator`). Discord'u normal kullanıcı yetkisiyle başlatmaya çalışır.
@@ -10,7 +10,7 @@ Windows 10/11 x64 için, **yalnızca Discord trafiğine** DPI atlatma uygulayan 
 
 ## Kısa cevap: uygulama ne zaman açık olur?
 
-- **Siz çalıştırana kadar kapalıdır.** Kurulum/otomatik başlangıç yoktur; `SadeceDiscord.exe` dosyasını kendiniz açarsınız.
+- **Siz çalıştırana kadar kapalıdır.** Kurulum/otomatik başlangıç yoktur; `CordPass.exe` dosyasını kendiniz açarsınız.
 - EXE'yi açınca bir **kontrol penceresi** gelir. Bu pencere açılırken filtre henüz çalışmaz; durum "Kapalı" görünür.
 - **Aç — Discord'u Başlat**'a bastığınızda filtre çalışmaya başlar ve Discord `explorer.exe` üzerinden normal yetkiyle başlatılır. Filtre siz "Kapat" demeden veya uygulamayı "Çıkış" ile kapatmadan çalışmaya devam eder.
 - Pencereyi X ile kapatsanız ya da "Tepsiye Gizle"ye basarsanız uygulama kapanmaz; sistem tepsisinde çalışmaya devam eder. Tamamen kapatmak için **Çıkış**'ı kullanın.
@@ -19,7 +19,7 @@ Windows 10/11 x64 için, **yalnızca Discord trafiğine** DPI atlatma uygulayan 
 ## Kullanım
 
 1. Discord'un resmî masaüstü uygulaması kurulu olmalıdır (varsayılan `%LocalAppData%\Discord` konumu).
-2. `C:\Users\Furkan\Desktop\AI\GoodbyeDPI alternatif\dist\SadeceDiscord.exe` dosyasını çalıştırın ve UAC istemini onaylayın. (Başlat menüsünde kısayolu yoktur; uygulama taşınabilir EXE olarak `dist` klasöründedir.)
+2. `C:\Users\Furkan\Desktop\AI\GoodbyeDPI alternatif\dist\CordPass.exe` dosyasını çalıştırın ve UAC istemini onaylayın. (Başlat menüsünde kısayolu yoktur; uygulama taşınabilir EXE olarak `dist` klasöründedir.)
 3. Açılan kontrol penceresinde **Aç — Discord'u Başlat**'a tıklayın.
    - Filtre başlar ve Discord `explorer.exe` üzerinden normal yetkiyle başlatılır.
    - Discord otomatik bulunamazsa filtre yine çalışır; Discord'u elle açabilirsiniz.
@@ -90,7 +90,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1
 
 Çıktılar:
 
-- `dist\SadeceDiscord.exe` — uygulama (ikon, sürüm bilgisi ve UAC manifesti gömülü)
+- `dist\CordPass.exe` — uygulama (ikon, sürüm bilgisi ve UAC manifesti gömülü)
 - `dist\WinDivert.dll`, `dist\WinDivert64.sys` — çalışma zamanı için EXE ile aynı klasörde olmalı
 - `dist\licenses\` — üçüncü taraf lisans metinleri
 - `dist\NOTICE.md`, `dist\LICENSE`
@@ -108,7 +108,7 @@ Testler Windows API'si gerektirmez; TLS SNI ayrıştırma, Discord alan adı eş
 ## Nasıl çalışır?
 
 ```
-SadeceDiscord.exe (tek süreç, yönetici)
+CordPass.exe (tek süreç, yönetici)
 ├─ Kontrol penceresi + tepsi (src/main.c)  Win32 pencere, Shell_NotifyIcon, menü, balonlar, tek örnek kilidi
 ├─ Motor (src/engine.c)           WinDivert.dll'i çalışma anında yükler (LoadLibrary/GetProcAddress)
 │  ├─ TCP-out thread              filtre: outbound tcp, ilgili portlar, 0 < payload ≤ 1600
@@ -147,11 +147,11 @@ DNS için: Discord alan adı sorgusu `1.1.1.1:53`'e yönlendirilir; yanıtın ka
 - **Discord açılmıyor**: Discord'u elle başlatın; filtre yine de çalışır. Kurulum varsayılan dışı bir konumdaysa otomatik başlatma bulamaz.
 - **Discord "Checking for updates" veya "Starting" ekranında kalıyor**: Sürüm 1.1.0'da olduğunuzdan emin olun (EXE Özellikler → Ayrıntılar → Ürün sürümü `1.1.0.0`). Bu sürüm, `updates.discord.com` için zehirli DNS yanıtlarını geçici olarak `1.1.1.1` üzerinden düzeltir. Filtre açıkken `Resolve-DnsName updates.discord.com -Type A -DnsOnly` sonucunun `162.159.x.x` olduğunu kontrol edin; değilse `ipconfig /flushdns` çalıştırıp tekrar deneyin. Hâlâ olmuyorsa Agresif profili deneyin ve Discord'u tamamen kapatıp yeniden açın.
 - **Ses bağlanmıyor**: Agresif profili deneyin. Bazı ağlarda ses için ek yönlendirici (TURN) engelleri ayrıca etkili olabilir.
-- **Uygulamayı/penceresini bulamıyorum**: Başlat menüsünde kısayol yoktur; `dist\SadeceDiscord.exe` dosyasını açın. Pencereyi kapattıysanız tepsi simgesine çift tıklayın veya sağ tık → **Pencereyi Göster**'i seçin. Tepsi simgesi gizli simgeler (`^`) altında olabilir.
-- **Uygulama Discord açılınca kendiliğinden başlamıyor**: Bu tasarım gereğidir; önce `SadeceDiscord.exe` çalıştırılıp "Aç" denmelidir. Windows açılışında otomatik başlatma yoktur.
+- **Uygulamayı/penceresini bulamıyorum**: Başlat menüsünde kısayol yoktur; `dist\CordPass.exe` dosyasını açın. Pencereyi kapattıysanız tepsi simgesine çift tıklayın veya sağ tık → **Pencereyi Göster**'i seçin. Tepsi simgesi gizli simgeler (`^`) altında olabilir.
+- **Uygulama Discord açılınca kendiliğinden başlamıyor**: Bu tasarım gereğidir; önce `CordPass.exe` çalıştırılıp "Aç" denmelidir. Windows açılışında otomatik başlatma yoktur.
 - **UAC penceresi gelmiyor / hiçbir şey olmuyor**: EXE'yi `dist` klasörünün içinden çalıştırdığınızdan emin olun; `WinDivert.dll` ve `WinDivert64.sys` aynı klasörde olmalıdır. SmartScreen "Daha fazla bilgi → Yine de çalıştır" isteyebilir.
 - **İkinci kez çalıştırınca yeni pencere açılmıyor**: Bu normaldir; mevcut pencere öne getirilir (tek örnek kilidi).
 
 ## Lisans ve atıflar
 
-SadeceDiscord kodu MIT lisanslıdır (`LICENSE`). WinDivert (LGPLv3/GPLv2), GoodbyeDPI (Apache-2.0) ve zapret / zapret-discord-youtube topluluğunun sahte UDP yüküne ilişkin atıflar ile üçüncü taraf lisans metinleri `NOTICE.md`, `third_party/` ve `dist/licenses/` altındadır.
+CordPass kodu MIT lisanslıdır (`LICENSE`). WinDivert (LGPLv3/GPLv2), GoodbyeDPI (Apache-2.0) ve zapret / zapret-discord-youtube topluluğunun sahte UDP yüküne ilişkin atıflar ile üçüncü taraf lisans metinleri `NOTICE.md`, `third_party/` ve `dist/licenses/` altındadır.

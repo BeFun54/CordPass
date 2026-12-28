@@ -1,4 +1,4 @@
-/* SadeceDiscord — sistem tepsisi + modern kontrol penceresi (Win32). */
+/* CordPass — sistem tepsisi + modern kontrol penceresi (Win32). */
 #ifdef _MSC_VER
 #define _CRT_SECURE_NO_WARNINGS
 #endif
@@ -15,7 +15,7 @@
 #define SD_WM_TRAYICON    (WM_APP + 1)
 #define SD_WM_SHOW_WINDOW (WM_APP + 2)
 #define SD_TRAY_UID       1
-#define SD_CLASS_NAME     L"SadeceDiscordTrayWnd"
+#define SD_CLASS_NAME     L"CordPassTrayWnd"
 
 #ifndef WM_DPICHANGED
 #define WM_DPICHANGED 0x02E0
@@ -403,7 +403,7 @@ static void update_ui(void)
 {
     wchar_t tip[128];
 
-    _snwprintf(tip, 127, L"SadeceDiscord — %ls (%ls)",
+    _snwprintf(tip, 127, L"CordPass — %ls (%ls)",
                g_active ? L"Açık" : L"Kapalı", profile_name(g_profile));
     tip[127] = 0;
 
@@ -436,11 +436,11 @@ static void hide_to_tray(void)
         return;
     ShowWindow(g_hwnd, SW_HIDE);
     if (g_active)
-        balloon(L"SadeceDiscord tepsiye gizlendi",
+        balloon(L"CordPass tepsiye gizlendi",
                 L"Filtre açık ve çalışmaya devam ediyor. Pencereyi geri açmak için tepsi simgesine sağ tıklayıp “Pencereyi Göster” seçin.",
                 NIIF_INFO);
     else
-        balloon(L"SadeceDiscord tepsiye gizlendi",
+        balloon(L"CordPass tepsiye gizlendi",
                 L"Uygulama tepside çalışmaya devam ediyor. Pencereyi geri açmak için tepsi simgesine sağ tıklayıp “Pencereyi Göster” seçin.",
                 NIIF_INFO);
 }
@@ -534,11 +534,11 @@ static void activate_filter(void)
     g_active = 1;
     update_ui();
     if (launch_discord()) {
-        balloon(L"SadeceDiscord açık",
+        balloon(L"CordPass açık",
                 L"Filtre etkin ve Discord başlatılıyor. DNS ve diğer sistem ayarlarınız değiştirilmedi.",
                 NIIF_INFO);
     } else {
-        balloon(L"SadeceDiscord açık",
+        balloon(L"CordPass açık",
                 L"Filtre etkin. Discord otomatik başlatılamadı; uygulamayı kendiniz açabilirsiniz.",
                 NIIF_INFO);
     }
@@ -550,7 +550,7 @@ static void toggle_active(void)
         engine_stop();
         g_active = 0;
         update_ui();
-        balloon(L"SadeceDiscord kapandı",
+        balloon(L"CordPass kapandı",
                 L"Filtre kaldırıldı. Hiçbir sistem ayarı değiştirilmedi.", NIIF_INFO);
     } else {
         activate_filter();
@@ -582,7 +582,7 @@ static void set_profile(int p)
         g_active = 1;
         _snwprintf(msg, 159, L"Profil değiştirildi: %ls", profile_name(g_profile));
         msg[159] = 0;
-        balloon(L"SadeceDiscord", msg, NIIF_INFO);
+        balloon(L"CordPass", msg, NIIF_INFO);
     }
     update_ui();
 }
@@ -1114,7 +1114,7 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             g_active = 0;
             engine_stop();
             update_ui();
-            balloon(L"SadeceDiscord",
+            balloon(L"CordPass",
                     engine_last_error()[0] ? engine_last_error() : L"Filtre beklenmedik şekilde durdu.",
                     NIIF_ERROR);
         }
@@ -1147,14 +1147,14 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE hPrev, PWSTR lpCmdLine, int nShow
     g_hinst = hInst;
 
     /* Tek örnek kilidi (oturum bazli). Ikinci kopya calisiyorsa mevcut pencereyi one getirir. */
-    mutex = CreateMutexW(NULL, TRUE, L"Local\\SadeceDiscord_SingleInstance");
+    mutex = CreateMutexW(NULL, TRUE, L"Local\\CordPass_SingleInstance");
     if (mutex && GetLastError() == ERROR_ALREADY_EXISTS) {
         HWND existing = FindWindowW(SD_CLASS_NAME, NULL);
         if (existing)
             PostMessageW(existing, SD_WM_SHOW_WINDOW, 0, 0);
         else
             MessageBoxW(NULL,
-                        L"SadeceDiscord zaten çalışıyor. Sistem tepsisindeki simgesini kullanın.",
+                        L"CordPass zaten çalışıyor. Sistem tepsisindeki simgesini kullanın.",
                         SD_APP_NAME, MB_OK | MB_ICONINFORMATION);
         CloseHandle(mutex);
         return 0;
@@ -1219,7 +1219,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE hPrev, PWSTR lpCmdLine, int nShow
     g_nid.uFlags = NIF_ICON | NIF_TIP | NIF_MESSAGE;
     g_nid.uCallbackMessage = SD_WM_TRAYICON;
     g_nid.hIcon = g_icon_off;
-    wcsncpy(g_nid.szTip, L"SadeceDiscord — Kapalı", 127);
+    wcsncpy(g_nid.szTip, L"CordPass — Kapalı", 127);
     g_nid.szTip[127] = 0;
 
     if (!Shell_NotifyIconW(NIM_ADD, &g_nid)) {
